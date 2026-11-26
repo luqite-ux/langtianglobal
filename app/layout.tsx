@@ -95,6 +95,10 @@ export default async function RootLayout({
         <SiteFooter content={footer} />
         <JsonLd data={publicOrganizationSchema(settings)} />
         {process.env.NODE_ENV === 'production' && !preview && <Analytics />}
+        <script
+          async
+          src={`https://admin.globle-trade.com/api/public/analytics.js?tenantId=${encodeURIComponent(process.env.NEXT_PUBLIC_TENANT_ID || "317a84d7-9b80-4785-bd97-59170f7d2472")}`}
+        />
       </body>
     </html>
   )
